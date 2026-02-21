@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Doubt Tracker</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(135deg,#1f4037,#99f2c8);
+            height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            text-align:center;
+            background:white;
+            padding:50px;
+            border-radius:15px;
+            box-shadow:0px 10px 25px rgba(0,0,0,0.2);
+
+            animation: fadeIn 1.2s ease;
+        }
+
+        h1{
+            margin-bottom:30px;
+            color:#333;
+        }
+
+        .btn{
+            display:block;
+            width:220px;
+            margin:15px auto;
+            padding:12px;
+
+            border:none;
+            border-radius:8px;
+
+            background:#4CAF50;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+
+            transition:0.3s;
+            text-decoration:none;
+        }
+
+        .btn:hover{
+            background:#2e7d32;
+            transform:scale(1.05);
+        }
+
+        .btn2{
+            background:#2196F3;
+        }
+
+        .btn2:hover{
+            background:#1565c0;
+        }
+
+        .btn3{
+            background:#ff9800;
+        }
+
+        .btn3:hover{
+            background:#ef6c00;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Digital Doubt Tracker</h1>
+
+<a href="/add_subject" class="btn">Add Subject</a>
+
+<a href="/add_doubt" class="btn btn2">Add Doubt</a>
+
+<a href="/view_doubts" class="btn btn3">View Doubts</a>
+
+</div>
+
+</body>
+</html>

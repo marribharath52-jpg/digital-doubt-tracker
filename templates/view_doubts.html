@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Doubt Tracker</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin:0;
+}
+
+/* animation */
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* main card */
+.container{
+    width:85%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0px 15px 25px rgba(0,0,0,0.3);
+    animation:fade 0.7s ease;
+}
+
+h1{
+    text-align:center;
+}
+
+/* form styling */
+form{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    margin:8px;
+    width:220px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* buttons */
+button{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.addbtn{
+    background:#4CAF50;
+    color:white;
+}
+
+.solvebtn{
+    background:#2196F3;
+    color:white;
+}
+
+.deletebtn{
+    background:red;
+    color:white;
+}
+
+/* table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#4CAF50;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Digital Doubt Tracker</h1>
+
+<!-- ADD DOUBT FORM -->
+<form method="POST" action="/add">
+
+<input type="text" name="subject" placeholder="Enter Subject" required>
+
+<input type="text" name="description" placeholder="Enter Doubt" required>
+
+<button class="addbtn">Add Doubt</button>
+
+</form>
+
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Subject</th>
+<th>Description</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for d in doubts %}
+<tr>
+
+<td>{{d.id}}</td>
+<td>{{d.subject}}</td>
+<td>{{d.description}}</td>
+<td>{{d.status}}</td>
+
+<td>
+
+{% if d.status != "Solved" %}
+
+<form method="POST" action="/solve">
+<input type="hidden" name="id" value="{{d.id}}">
+<button class="solvebtn">Solved</button>
+</form>
+
+{% else %}
+
+<form method="POST" action="/delete">
+<input type="hidden" name="id" value="{{d.id}}">
+<button class="deletebtn">Remove</button>
+</form>
+
+{% endif %}
+
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

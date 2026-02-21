@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Subject</title>
+
+<style>
+body{
+background: linear-gradient(120deg,#667eea,#764ba2);
+font-family: Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+animation:fade 1s;
+}
+
+input{
+padding:10px;
+width:220px;
+margin-top:15px;
+border-radius:8px;
+border:1px solid gray;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+background:#4CAF50;
+color:white;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#2e7d32;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+<h2>Add Subject</h2>
+
+<form method="POST">
+<input name="name" placeholder="Enter Subject">
+<br>
+<button>Add</button>
+</form>
+
+</div>
+
+</body>
+</html>

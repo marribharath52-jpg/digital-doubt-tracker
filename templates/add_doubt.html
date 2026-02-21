@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Doubt</title>
+
+<style>
+body{
+background: linear-gradient(120deg,#43cea2,#185a9d);
+font-family: Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+select,input{
+padding:10px;
+width:240px;
+margin:10px;
+border-radius:8px;
+border:1px solid gray;
+}
+
+button{
+padding:12px 25px;
+border:none;
+background:#ff9800;
+color:white;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ef6c00;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Add Doubt</h2>
+
+<form method="POST">
+
+<select name="subject">
+{% for s in subjects %}
+<option>{{s.name}}</option>
+{% endfor %}
+</select>
+
+<br>
+
+<input name="question" placeholder="Enter Doubt">
+
+<br>
+
+<button>Add Doubt</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
